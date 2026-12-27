@@ -12,15 +12,16 @@ on:
         description: 'QQ AMD64下载链接'
         required: true
         type: string
-        default: 'https://qqdl.gtimg.cn/qqfile/QQNT/9.9.33/release/3f89efc5/QQ_3.2.32_260812_x86_64_01.AppImage'
+        default: ''
       qq_url_arm64:
         description: 'QQ ARM64下载链接'
         required: true
         type: string
-        default: 'https://qqdl.gtimg.cn/qqfile/QQNT/9.9.33/release/3f89efc5/QQ_3.2.32_260812_arm64_01.AppImage'
+        default: ''
 
 jobs:
   build:
+    if: ${{inputs.qq_url_amd64 != '' || inputs.qq_url_arm64 != ''}}
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
@@ -65,7 +66,7 @@ jobs:
 
       - name: Download and extract NapCat
         run: |
-          aria2c -x 8 -s 8 -o NapCat.Shell.zip "https://github.com/NapNeko/NapCatQQ/releases/download/${{ inputs.napcat_version }}/NapCat.Shell.zip"
+          aria2c -x 8 -s 8 -o NapCat.Shell.zip "https://github.com/laowumdzz/NapCatQQ-Latest/releases/download/${{ inputs.napcat_version }}/NapCat.Shell.zip"
           unzip NapCat.Shell.zip -d extracted/napcat
           rm NapCat.Shell.zip
 
